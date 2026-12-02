@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kaizuo Li — automation application engineer working on AGV/AMR fleets, now learning ROS 2, Gazebo and robot simulation.">
+  <title>Kaizuo Li | Personal Homepage</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1017; --panel:#111923; --line:#293645; --text:#e5edf2; --muted:#9aacb9; --green:#83e5b3; --blue:#8dc8ff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--blue); text-decoration-thickness:1px; text-underline-offset:4px; }
+    a:hover { color:var(--green); }
+    a:focus-visible { outline:2px solid var(--green); outline-offset:4px; }
+    .wrap { width:min(1080px,calc(100% - 48px)); margin:auto; }
+    header { border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(11,16,23,.86); backdrop-filter:blur(8px); z-index:9; }
+    .nav { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand, nav, .eyebrow, h2, .date, .tag, .window-title, footer, .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .brand { color:var(--text); font-weight:700; text-decoration:none; }
+    .brand span { color:var(--green); }
+    nav { display:flex; gap:25px; flex-wrap:wrap; }
+    nav a { font-size:.86rem; color:var(--muted); text-decoration:none; }
+    nav a:hover { color:var(--green); }
+    .hero { padding:98px 0 96px; display:grid; grid-template-columns:1.1fr .9fr; gap:70px; align-items:center; }
+    .eyebrow { font-size:.85rem; color:var(--green); }
+    h1 { margin:15px 0 8px; font-size:clamp(2.9rem,6.6vw,5.2rem); letter-spacing:-.055em; line-height:1.05; }
+    .chinese { font-size:1.15rem; letter-spacing:.12em; color:var(--muted); }
+    .intro { font-size:clamp(1.12rem,2vw,1.35rem); max-width:600px; line-height:1.6; margin:26px 0; color:#c3d0d9; }
+    .links { display:flex; flex-wrap:wrap; gap:12px; }
+    .button { display:inline-block; padding:9px 15px; border:1px solid #526678; border-radius:5px; color:var(--text); font-size:.93rem; font-weight:650; text-decoration:none; }
+    .button.primary { background:var(--green); color:#0b2118; border-color:var(--green); }
+    .button:hover { border-color:var(--green); color:var(--green); }
+    .button.primary:hover { background:#b3f1d0; color:#0b2118; }
+    .terminal { background:var(--panel); border:1px solid var(--line); border-radius:9px; overflow:hidden; box-shadow:0 22px 65px #0005; }
+    .window-title { display:flex; gap:8px; align-items:center; border-bottom:1px solid var(--line); padding:13px 16px; font-size:.78rem; color:var(--muted); }
+    .window-title:before { content:"● ● ●"; color:#719087; font-size:.7rem; letter-spacing:.14em; }
+    .terminal pre { margin:0; padding:25px; overflow:auto; color:#c4d2dc; font: .87rem/1.85 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .prompt { color:var(--green); } .code-key { color:var(--blue); } .code-string { color:#d5c591; }
+    .caret { display:inline-block; width:.6em; height:1.05em; background:var(--green); vertical-align:-.16em; animation:blink 1.2s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    section { padding:70px 0; border-top:1px solid var(--line); }
+    .section-grid { display:grid; grid-template-columns:220px 1fr; gap:48px; }
+    h2 { font-size:.95rem; margin:0; color:var(--green); font-weight:600; }
+    h2:before { content:"// "; color:#607786; }
+    h3 { margin:0; font-size:1.15rem; line-height:1.45; }
+    p { margin:0 0 16px; }
+    .lead { font-size:1.08rem; max-width:720px; color:#c4d1d9; }
+    .tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:25px; }
+    .tag { border:1px solid #344553; border-radius:4px; padding:4px 9px; font-size:.8rem; color:#aac4ce; }
+    .entry { display:grid; grid-template-columns:170px 1fr; gap:24px; padding:0 0 27px; margin-bottom:27px; border-bottom:1px solid var(--line); }
+    .entry:last-child { margin:0; padding:0; border:0; }
+    .date { font-size:.81rem; color:var(--green); }
+    .detail { color:var(--muted); margin-top:7px; }
+    .projects { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .project { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:22px; }
+    .project:before { content:"~/projects"; display:block; font: .75rem ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--green); margin-bottom:18px; }
+    .project p { color:var(--muted); margin:10px 0 0; }
+    .project .meta { margin-top:14px; font: .78rem ui-monospace,SFMono-Regular,Consolas,monospace; color:#7f97a6; }
+    .stack { display:grid; gap:18px; }
+    .stack-row { display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:start; padding-bottom:18px; border-bottom:1px solid #1f2a36; }
+    .stack-row:last-child { border:0; padding-bottom:0; }
+    .stack-row dt { font: .78rem/1.9 ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--green); }
+    .stack-row dd { margin:0; color:#c4d1d9; }
+    blockquote { margin:0; padding:18px 22px; background:var(--panel); border-left:2px solid var(--green); border-radius:0 6px 6px 0; color:#c4d1d9; }
+    footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:.8rem; }
+    footer .wrap { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; }
+    @media(max-width:700px) { .wrap { width:calc(100% - 36px); } .nav { align-items:flex-start; padding:20px 0; flex-direction:column; gap:12px; } nav { gap:18px; } .hero { padding:64px 0; grid-template-columns:1fr; gap:38px; } .section-grid { grid-template-columns:1fr; gap:24px; } section { padding:50px 0; } .entry { grid-template-columns:1fr; gap:5px; } .projects { grid-template-columns:1fr; } .stack-row { grid-template-columns:1fr; gap:4px; } .terminal pre { font-size:.78rem; padding:18px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a class="brand" href="#top"><span>~/</span>kaizuo</a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#toolbox">Toolbox</a><a href="#now">Now</a></nav></div></header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">$ whoami</div>
+        <h1>Kaizuo Li</h1>
+        <div class="chinese" lang="zh">李铠佐</div>
+        <p class="intro">Automation application engineer — AGV/AMR fleets on the factory floor, ROS&nbsp;2 and Gazebo on the desk.</p>
+        <div class="links">
+          <a class="button primary" href="mailto:likaizuo@beukay.com">likaizuo@beukay.com</a>
+          <a class="button" href="https://github.com/stevejake007">GitHub</a>
+          <a class="button" href="https://discourse.openrobotics.org/u/stevejake007">ROS Discourse</a>
+        </div>
+      </div>
+      <aside class="terminal" aria-label="Areas of interest">
+        <div class="window-title">kaizuo@home: ~</div>
+        <pre><span class="prompt">$</span> cat interests.txt
+
+<span class="code-key">automation</span>  <span class="code-string">"AGV / AMR fleets"</span>
+<span class="code-key">robotics</span>    <span class="code-string">"ROS 2 · Gazebo"</span>
+<span class="code-key">code</span>        <span class="code-string">"Python, C++"</span>
+
+<span class="prompt">$</span> <span class="caret" aria-hidden="true"></span></pre>
+      </aside>
+    </div>
+
+    <section id="about"><div class="section-grid"><h2>About</h2><div>
+      <p class="lead">I'm Kaizuo Li, an automation application engineer. From October 2022 to February 2025 I worked at Kollmorgen Automation in Shanghai, where most of my days were spent around AGV/AMR fleets — on-site commissioning, safety-related design, technical documentation, customer support and training, and pre-sales technical work.</p>
+      <p>More recently I've been teaching myself robot software: ROS 2 Humble, Gazebo, RViz2 and URDF/Xacro, writing nodes in Python and C++. The factory taught me how much real-world detail sits behind a working fleet; the simulator is where I'm trying to learn the same thing from the other direction.</p>
+      <p lang="zh" style="color:#8d9dab;font-size:.92rem;line-height:1.9;max-width:640px">中文简介：曾在上海 Kollmorgen 从事 AGV/AMR 现场调试、安全设计与技术文档工作，现在专注学习 ROS 2 与 Gazebo 仿真，希望参与开源机器人社区。</p>
+      <div class="tags"><span class="tag">ROS 2 Humble</span><span class="tag">Gazebo</span><span class="tag">RViz2</span><span class="tag">URDF / Xacro</span><span class="tag">Python</span><span class="tag">C++</span><span class="tag">AGV / AMR</span><span class="tag">Safety design</span></div>
+    </div></div></section>
+
+    <section id="experience"><div class="section-grid"><h2>Experience</h2><div>
+      <article class="entry"><div class="date">Oct 2022 – Feb 2025</div><div><h3>Automation Application Engineer · Kollmorgen Automation AB</h3><p class="detail">Shanghai. Daily work revolved around on-site commissioning of AGV/AMR fleets, safety-related design, technical document writing, cross-regional R&amp;D collaboration, customer support &amp; training and pre-sales technical support. Led the delivery and acceptance of major projects, including 40 AGVs for Guizhou Tire, 15 AGVs for Hefei Semiconductor and 13 AGVs for Taiwan Cable.</p></div></article>
+      <article class="entry"><div class="date">2025 – Present</div><div><h3>Automation Engineering · Beukay Group (US plant)</h3><p class="detail">On the manufacturing side of automation, supporting the plant's equipment and processes while continuing self-directed study of ROS 2 and robot simulation.</p></div></article>
+      <article class="entry"><div class="date">2025 – Present</div><div><h3>Self-directed study · ROS 2 &amp; Gazebo</h3><p class="detail">Working through ROS 2 Humble from first principles — nodes, topics, TF, URDF/Xacro robot models, Gazebo worlds and RViz2 visualisation — with small Python and C++ packages as practice.</p></div></article>
+    </div></div></section>
+
+    <section id="projects"><div class="section-grid"><h2>Selected work</h2><div class="projects">
+      <article class="project"><h3>Guizhou Tire · 40 AGVs</h3><p>Led on-site delivery and acceptance of a 40-vehicle AGV fleet, from commissioning and route tuning through to customer handover.</p><p class="meta">fleet delivery · commissioning</p></article>
+      <article class="project"><h3>Hefei Semiconductor · 15 AGVs</h3><p>Delivered and accepted a 15-vehicle fleet, covering safety-related design and technical documentation for the site.</p><p class="meta">safety design · acceptance</p></article>
+      <article class="project"><h3>Taiwan Cable · 13 AGVs</h3><p>Commissioning and acceptance of a 13-vehicle fleet, with customer training and support after handover.</p><p class="meta">commissioning · training</p></article>
+      <article class="project"><h3>ROS 2 / Gazebo playground</h3><p>Simulating a differential-drive robot: URDF/Xacro model, Gazebo world, RViz2 visualisation and Python/C++ nodes driving it around.</p><p class="meta">ros2 humble · gazebo · urdf</p></article>
+      <article class="project"><h3>Safety &amp; documentation</h3><p>Safety-related design reviews, technical manuals and operator training material across multiple AGV/AMR deployments.</p><p class="meta">design review · docs</p></article>
+      <article class="project"><h3>Cross-regional collaboration</h3><p>Worked between Chinese customers and European R&amp;D teams — requirements, issue triage and field feedback flowing both ways.</p><p class="meta">r&amp;d · support</p></article>
+    </div></div></section>
+
+    <section id="toolbox"><div class="section-grid"><h2>Toolbox</h2><div><dl class="stack">
+      <div class="stack-row"><dt>robotics</dt><dd>ROS 2 Humble · Gazebo · RViz2 · URDF / Xacro · TF</dd></div>
+      <div class="stack-row"><dt>languages</dt><dd>Python · C++</dd></div>
+      <div class="stack-row"><dt>automation</dt><dd>AGV / AMR fleet commissioning · safety-related design · acceptance testing · customer training · pre-sales technical support</dd></div>
+      <div class="stack-row"><dt>documentation</dt><dd>Technical manuals · design documentation · training material</dd></div>
+    </dl></div></div></section>
+
+    <section id="now"><div class="section-grid"><h2>Now</h2><div>
+      <blockquote>Newcomer to the ROS and Gazebo communities, looking for a first meaningful contribution — testing, docs, triage, or a small fix in a package I use every day.</blockquote>
+      <p style="margin-top:20px">If you maintain a package that could use an extra pair of hands on the industrial side of things — fleet integration, commissioning workflows, safety documentation — I'd like to hear about it.</p>
+      <div class="links"><a class="button" href="https://github.com/stevejake007">github.com/stevejake007</a><a class="button" href="mailto:likaizuo@beukay.com">Say hello</a></div>
+    </div></div></section>
+  </main>
+
+  <footer><div class="wrap"><span>Kaizuo Li · 李铠佐</span><span><a href="mailto:likaizuo@beukay.com">likaizuo@beukay.com</a> · <a href="https://github.com/stevejake007">GitHub</a> · updated 2026-12</span></div></footer>
+</body>
+</html>
